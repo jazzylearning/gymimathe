@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAP1 Mathematik – Gymiprüfung Zürich Langgymnasium</title>
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+            --accent: #00b4d8;
+            --success: #2d6a4f;
+            --success-bg: #d8f3dc;
+            --warning: #e07900;
+            --warning-bg: #fff3cd;
+            --danger: #c1121f;
+            --light: #f0f4f8;
+            --dark: #1d3557;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --border: #dee2e6;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .hero .subtitle { font-size: 1.1rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        /* Navigation */
+        .nav-container {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--accent);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+        .nav-inner a {
+            padding: 0.8rem 1.2rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .nav-inner a:hover { background: var(--light); border-bottom-color: var(--accent); }
+        /* Main Layout */
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        /* Info Box */
+        .info-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+        }
+        .info-box h2 { color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.4rem; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .info-card {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .info-card .icon { font-size: 2rem; margin-bottom: 0.3rem; }
+        .info-card .label { font-size: 0.85rem; color: var(--gray); }
+        .info-card .value { font-weight: 700; color: var(--dark); font-size: 1.1rem; }
+        /* Section Headers */
+        .section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light);
+        }
+        .section-header .num {
+            background: var(--primary);
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .section-header h2 { color: var(--dark); font-size: 1.5rem; }
+        /* Subsections */
+        h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin: 1.8rem 0 0.8rem;
+            padding-left: 0.8rem;
+            border-left: 4px solid var(--accent);
+        }
+        h4 {
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            margin: 1.2rem 0 0.5rem;
+        }
+        /* Theory Box */
+        .theory {
+            background: #e8f4fd;
+            border: 1px solid #bee5f7;
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .theory::before {
+            content: "📘 Theorie";
+            display: block;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        /* Formula Box */
+        .formula {
+            background: #fff3e0;
+            border: 2px solid #ffb74d;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-size: 1.05rem;
+        }
+        .formula::before {
+            content: "📐 Formel";
+            display: block;
+            font-weight: 700;
+            color: var(--warning);
+            margin-bottom: 0.3rem;
+        }
+        .formula code {
+            background: rgba(255,255,255,0.7);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05em;
+            color: var(--dark);
+        }
+        /* Tip Box */
+        .tip {
+            background: var(--success-bg);
+            border: 1px solid #95d5b2;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .tip::before {
+            content: "💡 Tipp";
+            display: block;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.3rem;
+        }
+        /* Warning Box */
+        .warning {
+            background: var(--warning-bg);
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .warning::before {
+            content: "⚠️ Achtung";
+            display: block;
+            font-weight: 700;
+            color: var(--warning);
+            margin-bottom: 0.3rem;
+        }
+        /* Example */
+        .example {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .example::before {
+            content: "✏️ Beispiel";
+            display: block;
+            font-weight: 700;
+            color: #7b1fa2;
+            margin-bottom: 0.3rem;
+        }
+        /* Exercises */
+        .exercises {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .exercises > .ex-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exercise {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .exercise .q { font-weight: 600; margin-bottom: 0.3rem; }
+        .exercise .sub { margin-left: 1.2rem; margin-top: 0.3rem; }
+        /* Solution Toggle */
+        details {
+            margin-top: 0.5rem;
+        }
+        details summary {
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            user-select: none;
+        }
+        details summary:hover { color: var(--accent); }
+        details .solution {
+            background: var(--success-bg);
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            margin-top: 0.5rem;
+            border: 1px solid #95d5b2;
+        }
+        details .solution strong { color: var(--success); }
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.6rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) { background: var(--light); }
+        tr:hover { background: #e3f2fd; }
+        /* Lists */
+        ul, ol { margin-left: 1.5rem; margin-bottom: 0.8rem; }
+        li { margin-bottom: 0.3rem; }
+        /* Visual Math */
+        .math-display {
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 0.8rem;
+            background: var(--light);
+            border-radius: 6px;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.3rem;
+        }
+        .fraction .num { border-bottom: 2px solid #333; padding: 0 0.3rem 2px; }
+        .fraction .den { padding: 2px 0.3rem 0; }
+        /* Coordinate Grid */
+        .grid-visual {
+            display: inline-block;
+            border: 1px solid #999;
+            margin: 0.5rem 0;
+        }
+        /* Progress Bar Styles */
+        .difficulty {
+            display: inline-flex;
+            gap: 3px;
+        }
+        .difficulty span {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+        .difficulty span.active { background: var(--warning); }
+        .difficulty span.active.hard { background: var(--danger); }
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        footer a { color: var(--accent); }
+        /* Print */
+        @media print {
+            .nav-container { display: none; }
+            .hero { padding: 1rem; }
+            details[open] .solution { break-inside: avoid; }
+        }
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.6rem; }
+            .container { padding: 1rem; }
+            .section { padding: 1.2rem; }
+            .nav-inner a { padding: 0.6rem 0.8rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>📚 Mathematik – Gymiprüfung ZAP1</h1>
+    <p class="subtitle">Vollständiger Lernstoff für die Zentrale Aufnahmeprüfung ins Langgymnasium, Kanton Zürich (ab 6. Primarklasse)</p>
+    <span class="badge">📋 Basierend auf den offiziellen Prüfungsanforderungen der Bildungsdirektion Zürich (gültig ab 2020)</span>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-container">
+    <div class="nav-inner">
+        <a href="#info">ℹ️ Prüfungsinfo</a>
+        <a href="#zahl">1️⃣ Zahl & Variable</a>
+        <a href="#form">2️⃣ Form & Raum</a>
+        <a href="#groessen">3️⃣ Grössen & Daten</a>
+        <a href="#textaufgaben">📝 Textaufgaben</a>
+        <a href="#pruefungssimulation">🎯 Probepüfung</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PRÜFUNGSINFORMATIONEN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="info-box" id="info">
+    <h2>ℹ️ Prüfungsinformationen auf einen Blick</h2>
+    <p>Die Mathematikprüfung der ZAP1 prüft den gesamten Stoff des Lehrplan 21, der bis Ende des <strong>1. Semesters der 6. Primarklasse</strong> erworben wird.</p>
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="icon">⏱️</div>
+            <div class="value">60 Minuten</div>
+            <div class="label">Prüfungsdauer</div>
+        </div>
+        <div class="info-card">
+            <div class="icon">📝</div>
+            <div class="value">Schriftlich</div>
+            <div class="label">Prüfungsform</div>
+        </div>
+        <div class="info-card">
+            <div class="icon">⚖️</div>
+            <div class="value">50 %</div>
+            <div class="label">Anteil an Prüfungsnote</div>
+        </div>
+        <div class="info-card">
+            <div class="icon">🚫</div>
+            <div class="value">Kein Taschenrechner</div>
+            <div class="label">Nicht erlaubt</div>
+        </div>
+        <div class="info-card">
+            <div class="icon">📏</div>
+            <div class="value">Geodreieck & Zirkel</div>
+            <div class="label">Erlaubte Hilfsmittel</div>
+        </div>
+        <div class="info-card">
+            <div class="icon">✏️</div>
+            <div class="value">Bleistift nur bei Geometrie</div>
+            <div class="label">Wo ausdrücklich verlangt</div>
+        </div>
+    </div>
+    <div class="warning" style="margin-top:1.5rem;">
+        Die Gesamtnote setzt sich zusammen aus <strong>50 % Prüfungsnote + 50 % Vorleistungsnote</strong> (Januarzeugnis 6. Klasse: Durchschnitt Deutsch & Mathematik).<br>
+        Bestehensgrenze: <strong>Gesamtnote ≥ 4.75</strong> (mit Vorleistungsnote) bzw. <strong>≥ 4.50</strong> (ohne Vorleistungsnote).
+    </div>
+    <h4 style="margin-top:1rem;">Die drei Prüfungsbereiche in Mathematik:</h4>
+    <table>
+        <tr><th>Bereich</th><th>Lehrplan 21</th><th>Themen</th></tr>
+        <tr><td><strong>1. Zahl und Variable</strong></td><td>MA.1</td><td>Grundoperationen, Brüche, Dezimalzahlen, Teilbarkeit, Rechengesetze</td></tr>
+        <tr><td><strong>2. Form und Raum</strong></td><td>MA.2</td><td>Geometrie, Figuren, Körper, Flächen, Volumen, Konstruktionen, Symmetrie</td></tr>
+        <tr><td><strong>3. Grössen, Funktionen und Daten</strong></td><td>MA.3</td><td>Masseinheiten, Proportionalität, Textaufgaben, Kombinatorik</td></tr>
+    </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TEIL 1: ZAHL UND VARIABLE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="zahl">
+    <div class="section-header">
+        <span class="num">1</span>
+        <h2>Zahl und Variable</h2>
+    </div>
+
+    <!-- 1.1 Grundoperationen -->
+    <h3 id="grundoperationen">1.1 Grundoperationen mit natürlichen Zahlen</h3>
+
+    <div class="theory">
+        <h4>Fachbegriffe (musst du kennen!)</h4>
+        <table>
+            <tr><th>Operation</th><th>Begriffe</th><th>Beispiel</th></tr>
+            <tr><td>Addition (+)</td><td><strong>Summand</strong> + <strong>Summand</strong> = <strong>Summe</strong></td><td>12 + 8 = 20</td></tr>
+            <tr><td>Subtraktion (−)</td><td>Minuend − Subtrahend = <strong>Differenz</strong></td><td>20 − 8 = 12</td></tr>
+            <tr><td>Multiplikation (×)</td><td><strong>Faktor</strong> × <strong>Faktor</strong> = <strong>Produkt</strong></td><td>5 × 4 = 20</td></tr>
+            <tr><td>Division (÷)</td><td>Dividend ÷ Divisor = <strong>Quotient</strong></td><td>20 ÷ 4 = 5</td></tr>
+        </table>
+        <p>Der Zahlenraum reicht bis <strong>1'000'000</strong> (eine Million).</p>
+    </div>
+
+    <div class="theory">
+        <h4>Rechenregeln – Punkt vor Strich</h4>
+        <p>Bei einer Rechnung mit verschiedenen Operationen gilt:</p>
+        <ol>
+            <li><strong>Klammern</strong> zuerst</li>
+            <li>Dann <strong>Punkt-Rechnungen</strong> (× und ÷) von links nach rechts</li>
+            <li>Dann <strong>Strich-Rechnungen</strong> (+ und −) von links nach rechts</li>
+        </ol>
+    </div>
+
+    <div class="example">
+        <code>3 + 4 × 5 = 3 + 20 = <strong>23</strong></code> (nicht 35!)<br>
+        <code>(3 + 4) × 5 = 7 × 5 = <strong>35</strong></code> (Klammer zuerst!)
+    </div>
+
+    <div class="theory">
+        <h4>Rechengesetze</h4>
+        <p><strong>Kommutativgesetz (Vertauschungsgesetz):</strong></p>
+        <div class="math-display">a + b = b + a &nbsp;und&nbsp; a × b = b × a</div>
+        <p>Beispiel: 7 + 3 = 3 + 7 = 10 &nbsp;|&nbsp; 4 × 5 = 5 × 4 = 20</p>
+        <p style="margin-top:0.5rem;"><strong>Assoziativgesetz (Verbindungsgesetz):</strong></p>
+        <div class="math-display">(a + b) + c = a + (b + c) &nbsp;und&nbsp; (a × b) × c = a × (b × c)</div>
+        <p>Beispiel: (12 + 18) + 5 = 12 + (18 + 5) = 35</p>
+        <p style="margin-top:0.5rem;"><strong>Distributivgesetz (Verteilungsgesetz):</strong></p>
+        <div class="math-display">a × (b + c) = a × b + a × c</div>
+        <p>Beispiel: 6 × 15 = 6 × (10 + 5) = 60 + 30 = 90</p>
+    </div>
+
+    <div class="tip">
+        <strong>Geschickt rechnen:</strong> Nutze die Rechengesetze, um Rechnungen zu vereinfachen!<br>
+        z.B. 25 × 17 × 4 = (25 × 4) × 17 = 100 × 17 = 1'700
+    </div>
+
+    <div class="theory">
+        <h4>Runden</h4>
+        <p>Beim Runden gelten folgende Regeln:</p>
+        <ul>
+            <li>Ist die Ziffer an der entscheidenden Stelle <strong>0, 1, 2, 3 oder 4</strong> → abrunden</li>
+            <li>Ist die Ziffer <strong>5, 6, 7, 8 oder 9</strong> → aufrunden</li>
+        </ul>
+        <p>Das Zeichen für «ungefähr» ist: <strong>≈</strong></p>
+    </div>
+
+    <div class="example">
+        3'467 auf Hunderter gerundet: 3'<strong>5</strong>00 (die 6 ist ≥ 5 → aufrunden)<br>
+        12'345 auf Tausender gerundet: 12'000 (die 3 ist &lt; 5 → abrunden)<br>
+        8.374 auf Zehntel gerundet: 8.4 (die 7 ist ≥ 5 → aufrunden)
+    </div>
+
+    <!-- 1.2 Teilbarkeit -->
+    <h3 id="teilbarkeit">1.2 Teilbarkeit</h3>
+
+    <div class="theory">
+        <h4>Teilbarkeitsregeln</h4>
+        <table>
+            <tr><th>Teilbar durch</th><th>Regel</th><th>Beispiel</th></tr>
+            <tr><td><strong>2</strong></td><td>Letzte Ziffer ist gerade (0, 2, 4, 6, 8)</td><td>346 → ja ✅</td></tr>
+            <tr><td><strong>3</strong></td><td>Quersumme ist durch 3 teilbar</td><td>123 → 1+2+3=6 → ja ✅</td></tr>
+            <tr><td><strong>4</strong></td><td>Die letzten zwei Ziffern bilden eine durch 4 teilbare Zahl</td><td>312 → 12÷4=3 → ja ✅</td></tr>
+            <tr><td><strong>5</strong></td><td>Letzte Ziffer ist 0 oder 5</td><td>475 → ja ✅</td></tr>
+            <tr><td><strong>6</strong></td><td>Durch 2 <em>und</em> durch 3 teilbar</td><td>132 → ja ✅</td></tr>
+            <tr><td><strong>8</strong></td><td>Die letzten drei Ziffern bilden eine durch 8 teilbare Zahl</td><td>1'024 → 024÷8=3 → ja ✅</td></tr>
+            <tr><td><strong>9</strong></td><td>Quersumme ist durch 9 teilbar</td><td>729 → 7+2+9=18 → ja ✅</td></tr>
+            <tr><td><strong>10</strong></td><td>Letzte Ziffer ist 0</td><td>830 → ja ✅</td></tr>
+            <tr><td><strong>25</strong></td><td>Letzte zwei Ziffern: 00, 25, 50, 75</td><td>675 → ja ✅</td></tr>
+            <tr><td><strong>50</strong></td><td>Letzte zwei Ziffern: 00 oder 50</td><td>350 → ja ✅</td></tr>
+        </table>
+        <p><strong>Teiler</strong> einer Zahl: Alle Zahlen, durch die sie ohne Rest teilbar ist.<br>
+        <strong>Vielfache</strong> einer Zahl: Die Ergebnisse, wenn man sie mit 1, 2, 3, … multipliziert.</p>
+    </div>
+
+    <div class="example">
+        Teiler von 24: {1, 2, 3, 4, 6, 8, 12, 24}<br>
+        Vielfache von 6: {6, 12, 18, 24, 30, 36, …}
+    </div>
+
+    <!-- Übungen Grundoperationen & Teilbarkeit -->
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Grundoperationen & Teilbarkeit</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 1: Berechne im Kopf (geschicktes Rechnen).</div>
+            <div class="sub">a) 25 × 36 × 4<br>b) 998 + 567<br>c) 72 × 5<br>d) 48 × 125</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 25 × 4 × 36 = 100 × 36 = <strong>3'600</strong><br>
+                    <strong>b)</strong> 1'000 + 567 − 2 = <strong>1'565</strong><br>
+                    <strong>c)</strong> 72 × 5 = 72 × 10 ÷ 2 = 720 ÷ 2 = <strong>360</strong><br>
+                    <strong>d)</strong> 48 × 125 = 48 × 1'000 ÷ 8 = 48'000 ÷ 8 = <strong>6'000</strong> (oder: 8 × 125 × 6 = 1'000 × 6)
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 2: Berechne. Achte auf die Reihenfolge!</div>
+            <div class="sub">a) 120 − 4 × 15 + 30<br>b) (120 − 4) × (15 + 30)<br>c) 1'000 − 3 × (80 + 20) ÷ 2<br>d) 48 ÷ 6 + 4 × 3 − 2</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 120 − 60 + 30 = <strong>90</strong><br>
+                    <strong>b)</strong> 116 × 45 = <strong>5'220</strong><br>
+                    <strong>c)</strong> 1'000 − 3 × 100 ÷ 2 = 1'000 − 300 ÷ 2 = 1'000 − 150 = <strong>850</strong><br>
+                    <strong>d)</strong> 8 + 12 − 2 = <strong>18</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 3: Runde auf die angegebene Stelle.</div>
+            <div class="sub">a) 74'568 auf Tausender<br>b) 3.7649 auf Hundertstel<br>c) 199'501 auf Zehntausender<br>d) 0.0452 auf Tausendstel</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> ≈ <strong>75'000</strong><br>
+                    <strong>b)</strong> ≈ <strong>3.76</strong> (die 4 ist < 5 → abrunden)<br>
+                    <strong>c)</strong> ≈ <strong>200'000</strong><br>
+                    <strong>d)</strong> ≈ <strong>0.045</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 4: Finde alle Teiler der Zahl 60.</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>{1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60}</strong> → 12 Teiler<br>
+                    Tipp: Suche systematisch Paare: 1×60, 2×30, 3×20, 4×15, 5×12, 6×10
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 5: Prüfe die Teilbarkeit. Kreuze an.</div>
+            <table>
+                <tr><th>Zahl</th><th>durch 3?</th><th>durch 4?</th><th>durch 6?</th><th>durch 9?</th></tr>
+                <tr><td>252</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+                <tr><td>540</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+                <tr><td>378</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+            </table>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>252:</strong> QS=9 → durch 3 ✅ | 52÷4=13 → durch 4 ✅ | gerade+QS=9 → durch 6 ✅ | QS=9 → durch 9 ✅<br>
+                    <strong>540:</strong> QS=9 → durch 3 ✅ | 40÷4=10 → durch 4 ✅ | gerade+QS=9 → durch 6 ✅ | QS=9 → durch 9 ✅<br>
+                    <strong>378:</strong> QS=18 → durch 3 ✅ | 78÷4=19.5 → durch 4 ❌ | gerade+QS=18 → durch 6 ✅ | QS=18 → durch 9 ✅
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 1.3 Bruchrechnen -->
+    <h3 id="brueche">1.3 Bruchrechnen</h3>
+
+    <div class="theory">
+        <h4>Was ist ein Bruch?</h4>
+        <p>Ein Bruch beschreibt einen <strong>Teil eines Ganzen</strong>.</p>
+        <div class="math-display">
+            <span class="fraction"><span class="num">Zähler</span><span class="den">Nenner</span></span>
+            &nbsp; → &nbsp;
+            <span class="fraction"><span class="num">3</span><span class="den">4</span></span>
+            = «drei Viertel» = 3 von 4 gleichen Teilen
+        </div>
+        <ul>
+            <li><strong>Zähler</strong> (oben): Wie viele Teile man hat</li>
+            <li><strong>Nenner</strong> (unten): In wie viele gleiche Teile das Ganze aufgeteilt wird</li>
+        </ul>
+        <p style="margin-top:0.8rem;"><strong>Relevante Nenner für die ZAP1:</strong> 2, 3, 4, 5, 6, 8, 10, 20, 50, 100</p>
+    </div>
+
+    <div class="theory">
+        <h4>Erweitern und Kürzen</h4>
+        <p><strong>Erweitern:</strong> Zähler UND Nenner mit derselben Zahl multiplizieren → Wert bleibt gleich.</p>
+        <div class="math-display">
+            <span class="fraction"><span class="num">2</span><span class="den">3</span></span>
+            =
+            <span class="fraction"><span class="num">2 × 4</span><span class="den">3 × 4</span></span>
+            =
+            <span class="fraction"><span class="num">8</span><span class="den">12</span></span>
+        </div>
+        <p><strong>Kürzen:</strong> Zähler UND Nenner durch dieselbe Zahl dividieren → Wert bleibt gleich.</p>
+        <div class="math-display">
+            <span class="fraction"><span class="num">12</span><span class="den">20</span></span>
+            =
+            <span class="fraction"><span class="num">12 ÷ 4</span><span class="den">20 ÷ 4</span></span>
+            =
+            <span class="fraction"><span class="num">3</span><span class="den">5</span></span>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h4>Brüche addieren und subtrahieren</h4>
+        <p><strong>Regel:</strong> Brüche können nur addiert/subtrahiert werden, wenn sie den <strong>gleichen Nenner</strong> haben!</p>
+        <div class="math-display">
+            <span class="fraction"><span class="num">a</span><span class="den">n</span></span>
+            +
+            <span class="fraction"><span class="num">b</span><span class="den">n</span></span>
+            =
+            <span class="fraction"><span class="num">a + b</span><span class="den">n</span></span>
+        </div>
+        <p>Bei unterschiedlichen Nennern → zuerst <strong>gleichnamig machen</strong> (erweitern auf gemeinsamen Nenner).</p>
+    </div>
+
+    <div class="example">
+        <span class="fraction"><span class="num">2</span><span class="den">3</span></span> + <span class="fraction"><span class="num">1</span><span class="den">4</span></span>
+        = <span class="fraction"><span class="num">8</span><span class="den">12</span></span> + <span class="fraction"><span class="num">3</span><span class="den">12</span></span>
+        = <span class="fraction"><span class="num">11</span><span class="den">12</span></span><br>
+        <small>(Gemeinsamer Nenner: 12. Erster Bruch ×4, zweiter Bruch ×3)</small>
+    </div>
+
+    <div class="theory">
+        <h4>Brüche mit einer natürlichen Zahl multiplizieren</h4>
+        <div class="math-display">
+            <span class="fraction"><span class="num">a</span><span class="den">b</span></span>
+            × c =
+            <span class="fraction"><span class="num">a × c</span><span class="den">b</span></span>
+        </div>
+    </div>
+
+    <div class="example">
+        <span class="fraction"><span class="num">3</span><span class="den">5</span></span> × 4
+        = <span class="fraction"><span class="num">3 × 4</span><span class="den">5</span></span>
+        = <span class="fraction"><span class="num">12</span><span class="den">5</span></span>
+        = 2 <span class="fraction"><span class="num">2</span><span class="den">5</span></span>
+    </div>
+
+    <div class="theory">
+        <h4>Brüche und Dezimalzahlen umwandeln</h4>
+        <table>
+            <tr><th>Bruch</th><th>Dezimalzahl</th><th>Prozent</th></tr>
+            <tr><td>1/2</td><td>0.5</td><td>50 %</td></tr>
+            <tr><td>1/3</td><td>0.333…</td><td>33.3 %</td></tr>
+            <tr><td>1/4</td><td>0.25</td><td>25 %</td></tr>
+            <tr><td>1/5</td><td>0.2</td><td>20 %</td></tr>
+            <tr><td>1/8</td><td>0.125</td><td>12.5 %</td></tr>
+            <tr><td>1/10</td><td>0.1</td><td>10 %</td></tr>
+            <tr><td>1/20</td><td>0.05</td><td>5 %</td></tr>
+            <tr><td>1/50</td><td>0.02</td><td>2 %</td></tr>
+            <tr><td>1/100</td><td>0.01</td><td>1 %</td></tr>
+            <tr><td>3/4</td><td>0.75</td><td>75 %</td></tr>
+            <tr><td>2/5</td><td>0.4</td><td>40 %</td></tr>
+            <tr><td>3/8</td><td>0.375</td><td>37.5 %</td></tr>
+        </table>
+        <p><strong>Umwandlung:</strong> Bruch → Dezimalzahl: Zähler ÷ Nenner. Oder: Bruch erweitern, so dass Nenner 10, 100 oder 1'000 wird.</p>
+    </div>
+
+    <div class="example">
+        <span class="fraction"><span class="num">3</span><span class="den">8</span></span> als Dezimalzahl:
+        <span class="fraction"><span class="num">3 × 125</span><span class="den">8 × 125</span></span>
+        = <span class="fraction"><span class="num">375</span><span class="den">1'000</span></span>
+        = <strong>0.375</strong>
+    </div>
+
+    <!-- Übungen Brüche -->
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Bruchrechnen</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 6: Kürze so weit wie möglich.</div>
+            <div class="sub">a) 12/18 &nbsp;&nbsp; b) 24/36 &nbsp;&nbsp; c) 45/100 &nbsp;&nbsp; d) 14/56</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 12/18 = 2/3 (÷6)<br>
+                    <strong>b)</strong> 24/36 = 2/3 (÷12)<br>
+                    <strong>c)</strong> 45/100 = 9/20 (÷5)<br>
+                    <strong>d)</strong> 14/56 = 1/4 (÷14)
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 7: Rechne. Kürze das Ergebnis wenn möglich.</div>
+            <div class="sub">a) 2/5 + 3/10 &nbsp;&nbsp; b) 5/6 − 1/3 &nbsp;&nbsp; c) 3/4 + 2/3 &nbsp;&nbsp; d) 7/8 − 3/4</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 4/10 + 3/10 = 7/10 = <strong>7/10</strong><br>
+                    <strong>b)</strong> 5/6 − 2/6 = 3/6 = <strong>1/2</strong><br>
+                    <strong>c)</strong> 9/12 + 8/12 = 17/12 = <strong>1  5/12</strong><br>
+                    <strong>d)</strong> 7/8 − 6/8 = <strong>1/8</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 8: Multipliziere den Bruch mit der natürlichen Zahl.</div>
+            <div class="sub">a) 3/8 × 4 &nbsp;&nbsp; b) 5/6 × 3 &nbsp;&nbsp; c) 7/20 × 5 &nbsp;&nbsp; d) 2/3 × 9</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 12/8 = <strong>3/2 = 1 1/2</strong><br>
+                    <strong>b)</strong> 15/6 = <strong>5/2 = 2 1/2</strong><br>
+                    <strong>c)</strong> 35/20 = <strong>7/4 = 1 3/4</strong><br>
+                    <strong>d)</strong> 18/3 = <strong>6</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 9: Schreibe als Dezimalzahl.</div>
+            <div class="sub">a) 3/5 &nbsp;&nbsp; b) 7/20 &nbsp;&nbsp; c) 5/8 &nbsp;&nbsp; d) 17/50</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 3/5 = 6/10 = <strong>0.6</strong><br>
+                    <strong>b)</strong> 7/20 = 35/100 = <strong>0.35</strong><br>
+                    <strong>c)</strong> 5/8 = 625/1000 = <strong>0.625</strong><br>
+                    <strong>d)</strong> 17/50 = 34/100 = <strong>0.34</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 10: Ordne vom Kleinsten zum Grössten: &nbsp; 3/4, &nbsp; 2/3, &nbsp; 5/6, &nbsp; 7/12</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Gemeinsamer Nenner 12: 9/12, 8/12, 10/12, 7/12<br>
+                    Reihenfolge: <strong>7/12 &lt; 2/3 &lt; 3/4 &lt; 5/6</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 1.4 Dezimalzahlen -->
+    <h3 id="dezimalzahlen">1.4 Dezimalzahlen</h3>
+
+    <div class="theory">
+        <h4>Stellenwertsystem</h4>
+        <table>
+            <tr><th>Einer</th><th>. (Komma)</th><th>Zehntel</th><th>Hundertstel</th><th>Tausendstel</th></tr>
+            <tr><td>3</td><td>.</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td>×1</td><td></td><td>×0.1</td><td>×0.01</td><td>×0.001</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Rechnen mit Dezimalzahlen</h4>
+        <p><strong>Addition/Subtraktion:</strong> Komma untereinander schreiben, dann stellengerecht rechnen.</p>
+        <p><strong>Multiplikation mit natürlicher Zahl:</strong> Normal multiplizieren, Komma an die richtige Stelle setzen (gleich viele Dezimalstellen wie im Faktor).</p>
+        <p><strong>Division durch natürliche Zahl:</strong> Normal dividieren, Komma «übernehmen».</p>
+    </div>
+
+    <div class="example">
+        <strong>Multiplikation:</strong> 3.25 × 4 = 13.00 = <strong>13</strong><br>
+        <strong>Division:</strong> 7.56 ÷ 3 = <strong>2.52</strong>
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Dezimalzahlen</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 11: Berechne.</div>
+            <div class="sub">a) 3.45 + 12.8 + 0.075<br>b) 50 − 23.67<br>c) 4.5 × 8<br>d) 16.24 ÷ 4</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 3.450 + 12.800 + 0.075 = <strong>16.325</strong><br>
+                    <strong>b)</strong> 50.00 − 23.67 = <strong>26.33</strong><br>
+                    <strong>c)</strong> 4.5 × 8 = <strong>36</strong><br>
+                    <strong>d)</strong> 16.24 ÷ 4 = <strong>4.06</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 12: Ordne folgende Zahlen der Grösse nach (kleinste zuerst):</div>
+            <div class="sub">0.35 &nbsp; 1/3 &nbsp; 0.3 &nbsp; 3/8</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Umrechnen: 0.35 | 1/3 ≈ 0.333… | 0.3 | 3/8 = 0.375<br>
+                    Reihenfolge: <strong>0.3 &lt; 1/3 &lt; 0.35 &lt; 3/8</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 1.5 Zahlenmuster & Terme -->
+    <h3 id="muster">1.5 Zahlenmuster, Terme und Gleichungen</h3>
+
+    <div class="theory">
+        <h4>Zahlenmuster erkennen und fortsetzen</h4>
+        <p>Oft musst du eine Regel in einer Zahlenfolge erkennen und die nächsten Zahlen bestimmen.</p>
+    </div>
+
+    <div class="example">
+        2, 5, 8, 11, 14, … → <strong>Regel: +3</strong> → nächste Zahlen: 17, 20, 23<br>
+        1, 2, 4, 8, 16, … → <strong>Regel: ×2</strong> → nächste Zahlen: 32, 64<br>
+        1, 4, 9, 16, 25, … → <strong>Quadratzahlen:</strong> 1², 2², 3², 4², 5² → nächste: 36, 49
+    </div>
+
+    <div class="theory">
+        <h4>Terme und einfache Gleichungen</h4>
+        <p>Ein <strong>Term</strong> ist ein Rechenausdruck, z.B. <code>3 × a + 5</code>.</p>
+        <p>Eine <strong>Gleichung</strong> enthält ein Gleichheitszeichen und oft eine Unbekannte:</p>
+        <div class="math-display">3 × ☐ + 5 = 20 &nbsp; → &nbsp; 3 × ☐ = 15 &nbsp; → &nbsp; ☐ = 5</div>
+        <p><strong>Umkehroperationen nutzen:</strong></p>
+        <ul>
+            <li>Addition ↔ Subtraktion</li>
+            <li>Multiplikation ↔ Division</li>
+        </ul>
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Muster & Gleichungen</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 13: Setze die Zahlenfolge fort (3 weitere Zahlen).</div>
+            <div class="sub">a) 3, 7, 11, 15, …<br>b) 2, 6, 18, 54, …<br>c) 100, 90, 81, 73, 66, …<br>d) 1, 1, 2, 3, 5, 8, …</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> +4: 19, 23, <strong>27</strong><br>
+                    <strong>b)</strong> ×3: 162, 486, <strong>1'458</strong><br>
+                    <strong>c)</strong> −10, −9, −8, −7, …: 60, 55, <strong>51</strong><br>
+                    <strong>d)</strong> Fibonacci (Summe der zwei vorhergehenden): 13, 21, <strong>34</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 14: Finde die fehlende Zahl ☐.</div>
+            <div class="sub">a) ☐ × 7 = 91<br>b) 144 ÷ ☐ = 12<br>c) 5 × ☐ − 8 = 37<br>d) (☐ + 13) × 4 = 100</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> ☐ = 91 ÷ 7 = <strong>13</strong><br>
+                    <strong>b)</strong> ☐ = 144 ÷ 12 = <strong>12</strong><br>
+                    <strong>c)</strong> 5 × ☐ = 45 → ☐ = <strong>9</strong><br>
+                    <strong>d)</strong> ☐ + 13 = 25 → ☐ = <strong>12</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TEIL 2: FORM UND RAUM -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="form">
+    <div class="section-header">
+        <span class="num">2</span>
+        <h2>Form und Raum (Geometrie)</h2>
+    </div>
+
+    <!-- 2.1 Grundbegriffe -->
+    <h3 id="grundbegriffe">2.1 Geometrische Grundbegriffe</h3>
+
+    <div class="theory">
+        <h4>Wichtige Begriffe und Symbole</h4>
+        <table>
+            <tr><th>Begriff</th><th>Symbol</th><th>Erklärung</th></tr>
+            <tr><td>Punkt</td><td>A, B, C…</td><td>Ein Ort ohne Ausdehnung</td></tr>
+            <tr><td>Strecke</td><td>AB̄ oder [AB]</td><td>Verbindung zweier Punkte mit Anfang und Ende</td></tr>
+            <tr><td>Gerade</td><td>g, h…</td><td>Linie ohne Anfang und Ende, unendlich lang</td></tr>
+            <tr><td>Strahl (Halbgerade)</td><td></td><td>Anfangspunkt, aber kein Ende</td></tr>
+            <tr><td>Parallel</td><td><strong>//</strong></td><td>Linien mit gleichem Abstand, treffen sich nie</td></tr>
+            <tr><td>Senkrecht</td><td><strong>⊥</strong></td><td>Linien bilden einen rechten Winkel (90°)</td></tr>
+            <tr><td>Winkel</td><td>∠</td><td>Wird von zwei Schenkeln gebildet</td></tr>
+            <tr><td>Scheitel</td><td></td><td>Punkt, an dem sich die zwei Schenkel treffen</td></tr>
+            <tr><td>Schnittpunkt</td><td></td><td>Punkt, wo sich zwei Linien kreuzen</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Winkelarten</h4>
+        <table>
+            <tr><th>Winkelart</th><th>Grösse</th></tr>
+            <tr><td>Spitzer Winkel</td><td>0° &lt; α &lt; 90°</td></tr>
+            <tr><td>Rechter Winkel</td><td>α = 90°</td></tr>
+            <tr><td>Stumpfer Winkel</td><td>90° &lt; α &lt; 180°</td></tr>
+            <tr><td>Gestreckter Winkel</td><td>α = 180°</td></tr>
+            <tr><td>Überstumpfer Winkel</td><td>180° &lt; α &lt; 360°</td></tr>
+            <tr><td>Vollwinkel</td><td>α = 360°</td></tr>
+        </table>
+    </div>
+
+    <!-- 2.2 Figuren -->
+    <h3 id="figuren">2.2 Geometrische Figuren (2D)</h3>
+
+    <div class="theory">
+        <h4>Dreiecke</h4>
+        <p>Die <strong>Innenwinkelsumme</strong> im Dreieck beträgt immer <strong>180°</strong>.</p>
+        <table>
+            <tr><th>Typ nach Seiten</th><th>Eigenschaft</th></tr>
+            <tr><td>Gleichseitiges Dreieck</td><td>Alle 3 Seiten gleich lang, alle Winkel = 60°</td></tr>
+            <tr><td>Gleichschenkliges Dreieck</td><td>2 Seiten gleich lang, 2 Winkel gleich gross</td></tr>
+            <tr><td>Unregelmässiges Dreieck</td><td>Alle Seiten verschieden lang</td></tr>
+        </table>
+        <table style="margin-top:0.5rem;">
+            <tr><th>Typ nach Winkeln</th><th>Eigenschaft</th></tr>
+            <tr><td>Spitzwinkliges Dreieck</td><td>Alle Winkel kleiner als 90°</td></tr>
+            <tr><td>Rechtwinkliges Dreieck</td><td>Ein Winkel = 90°</td></tr>
+            <tr><td>Stumpfwinkliges Dreieck</td><td>Ein Winkel grösser als 90°</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Vierecke</h4>
+        <p>Die <strong>Innenwinkelsumme</strong> im Viereck beträgt immer <strong>360°</strong>.</p>
+        <table>
+            <tr><th>Viereck</th><th>Eigenschaften</th></tr>
+            <tr><td><strong>Quadrat</strong></td><td>4 gleich lange Seiten, 4 rechte Winkel, 2 gleich lange Diagonalen die sich halbieren</td></tr>
+            <tr><td><strong>Rechteck</strong></td><td>Gegenüberliegende Seiten gleich lang, 4 rechte Winkel, 2 gleich lange Diagonalen</td></tr>
+            <tr><td><strong>Parallelogramm</strong></td><td>Gegenüberliegende Seiten parallel und gleich lang</td></tr>
+            <tr><td><strong>Raute (Rhombus)</strong></td><td>4 gleich lange Seiten, Diagonalen stehen senkrecht</td></tr>
+            <tr><td><strong>Trapez</strong></td><td>Mindestens 1 Paar paralleler Seiten</td></tr>
+        </table>
+        <p style="margin-top:0.5rem;"><strong>Diagonale:</strong> Verbindungslinie zwischen zwei nicht benachbarten Eckpunkten.</p>
+    </div>
+
+    <div class="theory">
+        <h4>Kreis</h4>
+        <ul>
+            <li><strong>Mittelpunkt (M):</strong> Zentrum des Kreises</li>
+            <li><strong>Radius (r):</strong> Strecke vom Mittelpunkt zum Kreisrand</li>
+            <li><strong>Durchmesser (d):</strong> Strecke durch den Mittelpunkt von Rand zu Rand → <strong>d = 2 × r</strong></li>
+        </ul>
+    </div>
+
+    <!-- 2.3 Umfang und Fläche -->
+    <h3 id="flaeche">2.3 Umfang und Flächeninhalt</h3>
+
+    <div class="formula">
+        <h4>Rechteck</h4>
+        <code>Umfang U = 2 × (a + b)</code><br>
+        <code>Fläche A = a × b</code><br>
+        <small>(a = Länge, b = Breite)</small>
+    </div>
+
+    <div class="formula">
+        <h4>Quadrat</h4>
+        <code>Umfang U = 4 × a</code><br>
+        <code>Fläche A = a × a = a²</code>
+    </div>
+
+    <div class="example">
+        Ein Rechteck hat die Masse a = 8 cm und b = 5 cm.<br>
+        <strong>Umfang:</strong> U = 2 × (8 + 5) = 2 × 13 = <strong>26 cm</strong><br>
+        <strong>Fläche:</strong> A = 8 × 5 = <strong>40 cm²</strong>
+    </div>
+
+    <!-- 2.4 Körper und Volumen -->
+    <h3 id="koerper">2.4 Geometrische Körper (3D)</h3>
+
+    <div class="theory">
+        <h4>Wichtige Körper</h4>
+        <table>
+            <tr><th>Körper</th><th>Ecken</th><th>Kanten</th><th>Flächen</th><th>Besonderheit</th></tr>
+            <tr><td><strong>Würfel</strong></td><td>8</td><td>12</td><td>6</td><td>Alle Flächen sind Quadrate</td></tr>
+            <tr><td><strong>Quader</strong></td><td>8</td><td>12</td><td>6</td><td>Flächen sind Rechtecke</td></tr>
+            <tr><td><strong>Pyramide</strong> (quadr.)</td><td>5</td><td>8</td><td>5</td><td>Spitze oben</td></tr>
+            <tr><td><strong>Zylinder</strong></td><td>0</td><td>2*</td><td>3*</td><td>Runde Grundfläche</td></tr>
+            <tr><td><strong>Kugel</strong></td><td>0</td><td>0</td><td>1*</td><td>Vollkommen rund</td></tr>
+        </table>
+        <small>* Bei Zylinder und Kugel zählt man Flächen/Kanten je nach Definition etwas anders.</small>
+    </div>
+
+    <div class="formula">
+        <h4>Volumen Quader</h4>
+        <code>V = Länge × Breite × Höhe = a × b × c</code>
+    </div>
+
+    <div class="formula">
+        <h4>Volumen Würfel</h4>
+        <code>V = a × a × a = a³</code>
+    </div>
+
+    <div class="example">
+        Quader: a = 5 cm, b = 3 cm, c = 4 cm<br>
+        <strong>V</strong> = 5 × 3 × 4 = <strong>60 cm³</strong>
+    </div>
+
+    <!-- 2.5 Symmetrie -->
+    <h3 id="symmetrie">2.5 Symmetrie & Abbildungen</h3>
+
+    <div class="theory">
+        <h4>Achsensymmetrie (Spiegelsymmetrie)</h4>
+        <p>Eine Figur ist <strong>achsensymmetrisch</strong>, wenn man sie entlang einer Linie (Spiegelachse) falten kann und beide Hälften deckungsgleich übereinanderliegen.</p>
+        <ul>
+            <li>Quadrat: <strong>4 Symmetrieachsen</strong></li>
+            <li>Rechteck: <strong>2 Symmetrieachsen</strong></li>
+            <li>Gleichseitiges Dreieck: <strong>3 Symmetrieachsen</strong></li>
+            <li>Gleichschenkliges Dreieck: <strong>1 Symmetrieachse</strong></li>
+            <li>Kreis: <strong>unendlich viele Symmetrieachsen</strong></li>
+        </ul>
+    </div>
+
+    <div class="theory">
+        <h4>Drehsymmetrie</h4>
+        <p>Eine Figur ist <strong>drehsymmetrisch</strong>, wenn sie nach einer Drehung um weniger als 360° um ihren Mittelpunkt wieder gleich aussieht.</p>
+        <ul>
+            <li>Quadrat: drehsymmetrisch bei 90°, 180°, 270°</li>
+            <li>Gleichseitiges Dreieck: drehsymmetrisch bei 120°, 240°</li>
+        </ul>
+    </div>
+
+    <div class="theory">
+        <h4>Geometrische Abbildungen</h4>
+        <ul>
+            <li><strong>Verschieben:</strong> Figur wird in eine Richtung um eine bestimmte Strecke verschoben</li>
+            <li><strong>Spiegeln:</strong> Figur wird an einer Achse gespiegelt</li>
+            <li><strong>Drehen:</strong> Figur wird um einen Punkt gedreht</li>
+            <li><strong>Vergrössern/Verkleinern:</strong> Figur wird massstabgetreu vergrössert oder verkleinert</li>
+        </ul>
+    </div>
+
+    <!-- 2.6 Konstruktion -->
+    <h3 id="konstruktion">2.6 Konstruktion & Koordinatensystem</h3>
+
+    <div class="theory">
+        <h4>Konstruktionsaufgaben</h4>
+        <p>An der ZAP1 musst du können:</p>
+        <ul>
+            <li><strong>Strecken</strong> mit Lineal genau zeichnen und übertragen</li>
+            <li><strong>Winkel</strong> mit dem Geodreieck messen und übertragen</li>
+            <li><strong>Mittelsenkrechte</strong> konstruieren (mit Zirkel: Zwei Kreisbögen von den Endpunkten einer Strecke → Verbindung der Schnittpunkte)</li>
+            <li><strong>Parallele</strong> und <strong>senkrechte Linien</strong> zeichnen</li>
+            <li>Figuren im <strong>Koordinatensystem</strong> zeichnen und ablesen</li>
+        </ul>
+    </div>
+
+    <div class="theory">
+        <h4>Koordinatensystem</h4>
+        <p>Ein Punkt wird durch zwei Zahlen beschrieben: <strong>P(x | y)</strong></p>
+        <ul>
+            <li><strong>x-Wert</strong> (horizontal, nach rechts)</li>
+            <li><strong>y-Wert</strong> (vertikal, nach oben)</li>
+        </ul>
+        <p>Beispiel: P(3 | 5) → 3 Einheiten nach rechts, 5 Einheiten nach oben.</p>
+    </div>
+
+    <!-- 2.7 Netze und Ansichten -->
+    <h3 id="ansichten">2.7 Netze, Ansichten & Raumvorstellung</h3>
+
+    <div class="theory">
+        <h4>Körpernetze</h4>
+        <p>Ein <strong>Netz</strong> ist die aufgefaltete Oberfläche eines Körpers. Du musst erkennen können, welches Netz zu welchem Körper gehört.</p>
+        <ul>
+            <li><strong>Würfelnetz:</strong> 6 gleiche Quadrate (es gibt 11 verschiedene Würfelnetze!)</li>
+            <li><strong>Quadernetz:</strong> 3 Paare von gleichen Rechtecken</li>
+        </ul>
+    </div>
+
+    <div class="theory">
+        <h4>Ansichten</h4>
+        <ul>
+            <li><strong>Aufsicht:</strong> Von oben betrachtet</li>
+            <li><strong>Vorderansicht:</strong> Von vorne betrachtet</li>
+            <li><strong>Seitenansicht:</strong> Von der Seite betrachtet</li>
+            <li><strong>Schrägbild:</strong> 3D-Darstellung auf Papier (schräge Kanten werden verkürzt gezeichnet)</li>
+        </ul>
+    </div>
+
+    <div class="tip">
+        <strong>Raumvorstellungsaufgaben</strong> kommen häufig an der Gymiprüfung vor! Übe das Zusammensetzen und Zerlegen von Würfelbauten, das Abzählen von Würfeln in Schrägbildern und das Erkennen von Ansichten.
+    </div>
+
+    <!-- Übungen Geometrie -->
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Geometrie</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 15: Berechne Umfang und Fläche.</div>
+            <div class="sub">a) Rechteck: a = 12 cm, b = 7 cm<br>b) Quadrat: a = 9 cm<br>c) Rechteck: Umfang = 42 cm, eine Seite = 13 cm. Wie lang ist die andere Seite? Wie gross ist die Fläche?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> U = 2 × (12 + 7) = <strong>38 cm</strong> | A = 12 × 7 = <strong>84 cm²</strong><br>
+                    <strong>b)</strong> U = 4 × 9 = <strong>36 cm</strong> | A = 9 × 9 = <strong>81 cm²</strong><br>
+                    <strong>c)</strong> 2 × (13 + b) = 42 → 13 + b = 21 → b = <strong>8 cm</strong> | A = 13 × 8 = <strong>104 cm²</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 16: Berechne das Volumen.</div>
+            <div class="sub">a) Würfel: a = 6 cm<br>b) Quader: a = 10 cm, b = 4 cm, c = 5 cm<br>c) Ein Quader hat ein Volumen von 240 cm³. Seine Länge ist 10 cm und seine Breite 6 cm. Wie hoch ist er?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> V = 6³ = 6 × 6 × 6 = <strong>216 cm³</strong><br>
+                    <strong>b)</strong> V = 10 × 4 × 5 = <strong>200 cm³</strong><br>
+                    <strong>c)</strong> 240 = 10 × 6 × h → h = 240 ÷ 60 = <strong>4 cm</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 17: Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen. Was stimmt für eine quadratische Pyramide (Grundfläche = Quadrat)?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Quadratische Pyramide: <strong>5 Ecken</strong> (4 Basisecken + Spitze), <strong>8 Kanten</strong> (4 Basiskanten + 4 Seitenkanten), <strong>5 Flächen</strong> (1 Quadrat + 4 Dreiecke)
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 18: Symmetrie bestimmen.</div>
+            <div class="sub">a) Wie viele Symmetrieachsen hat ein regelmässiges Sechseck?<br>b) Das Wort «OTTO» ist horizontal gespiegelt noch lesbar. Finde drei Grossbuchstaben, die eine vertikale Symmetrieachse haben.<br>c) Ist ein Parallelogramm achsensymmetrisch?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> <strong>6 Symmetrieachsen</strong><br>
+                    <strong>b)</strong> z.B. <strong>A, M, T, U, V, W, Y</strong> (alle haben eine vertikale Achse)<br>
+                    <strong>c)</strong> <strong>Nein!</strong> Ein Parallelogramm ist im Allgemeinen nicht achsensymmetrisch (nur drehsymmetrisch um 180°).
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 19: Koordinaten. Ein Rechteck hat die Eckpunkte A(1|2), B(7|2) und C(7|5). Bestimme den fehlenden Eckpunkt D und berechne Umfang und Fläche.</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>D(1|5)</strong><br>
+                    Länge AB = 7 − 1 = 6 Einheiten | Breite BC = 5 − 2 = 3 Einheiten<br>
+                    <strong>Umfang:</strong> 2 × (6 + 3) = <strong>18 Einheiten</strong><br>
+                    <strong>Fläche:</strong> 6 × 3 = <strong>18 Quadrateinheiten</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 20: Ein Quader ist 5 cm lang, 3 cm breit und 4 cm hoch. Aus wie vielen Würfeln mit Seitenlänge 1 cm besteht er? Wie viele Würfel kann man von aussen sehen? Wie viele sind vollständig verdeckt?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Total: 5 × 3 × 4 = <strong>60 Würfel</strong><br>
+                    Innere (verdeckte) Würfel: (5−2) × (3−2) × (4−2) = 3 × 1 × 2 = <strong>6 Würfel</strong><br>
+                    Von aussen sichtbar: 60 − 6 = <strong>54 Würfel</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TEIL 3: GRÖSSEN, FUNKTIONEN UND DATEN -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="groessen">
+    <div class="section-header">
+        <span class="num">3</span>
+        <h2>Grössen, Funktionen und Daten</h2>
+    </div>
+
+    <!-- 3.1 Masseinheiten -->
+    <h3 id="masseinheiten">3.1 Masseinheiten umwandeln</h3>
+
+    <div class="theory">
+        <h4>Längenmasse</h4>
+        <table>
+            <tr><th>Einheit</th><th>Abkürzung</th><th>Umrechnung</th></tr>
+            <tr><td>Kilometer</td><td>km</td><td>1 km = 1'000 m</td></tr>
+            <tr><td>Meter</td><td>m</td><td>1 m = 10 dm = 100 cm = 1'000 mm</td></tr>
+            <tr><td>Dezimeter</td><td>dm</td><td>1 dm = 10 cm</td></tr>
+            <tr><td>Zentimeter</td><td>cm</td><td>1 cm = 10 mm</td></tr>
+            <tr><td>Millimeter</td><td>mm</td><td>Kleinste hier relevante Einheit</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Gewichte (Masse)</h4>
+        <table>
+            <tr><th>Einheit</th><th>Abkürzung</th><th>Umrechnung</th></tr>
+            <tr><td>Tonne</td><td>t</td><td>1 t = 1'000 kg</td></tr>
+            <tr><td>Kilogramm</td><td>kg</td><td>1 kg = 1'000 g</td></tr>
+            <tr><td>Gramm</td><td>g</td><td>1 g = 1'000 mg</td></tr>
+            <tr><td>Milligramm</td><td>mg</td><td>Kleinste hier relevante Einheit</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Hohlmasse (Volumen)</h4>
+        <table>
+            <tr><th>Einheit</th><th>Abkürzung</th><th>Umrechnung</th></tr>
+            <tr><td>Liter</td><td>l</td><td>1 l = 10 dl = 100 cl = 1'000 ml</td></tr>
+            <tr><td>Deziliter</td><td>dl</td><td>1 dl = 10 cl = 100 ml</td></tr>
+            <tr><td>Zentiliter</td><td>cl</td><td>1 cl = 10 ml</td></tr>
+            <tr><td>Milliliter</td><td>ml</td><td>1 ml = 1 cm³</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Zeitmasse</h4>
+        <table>
+            <tr><th>Einheit</th><th>Abkürzung</th><th>Umrechnung</th></tr>
+            <tr><td>Tag</td><td>d</td><td>1 d = 24 h</td></tr>
+            <tr><td>Stunde</td><td>h</td><td>1 h = 60 min</td></tr>
+            <tr><td>Minute</td><td>min</td><td>1 min = 60 s</td></tr>
+            <tr><td>Sekunde</td><td>s</td><td>Grundeinheit</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Flächenmasse</h4>
+        <div class="warning">
+            Bei Flächenmassen ist der Faktor jeweils <strong>100</strong> (nicht 10!) zwischen den Einheiten, weil Fläche = Länge × Länge.
+        </div>
+        <table>
+            <tr><th>Einheit</th><th>Umrechnung</th></tr>
+            <tr><td>1 km²</td><td>= 1'000'000 m² = 100 ha</td></tr>
+            <tr><td>1 m²</td><td>= 100 dm² = 10'000 cm²</td></tr>
+            <tr><td>1 dm²</td><td>= 100 cm²</td></tr>
+            <tr><td>1 cm²</td><td>= 100 mm²</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Raummasse (Volumen)</h4>
+        <div class="warning">
+            Bei Raummassen ist der Faktor jeweils <strong>1'000</strong> (weil Volumen = Länge × Länge × Länge).
+        </div>
+        <table>
+            <tr><th>Einheit</th><th>Umrechnung</th></tr>
+            <tr><td>1 m³</td><td>= 1'000 dm³ = 1'000'000 cm³</td></tr>
+            <tr><td>1 dm³</td><td>= 1'000 cm³ = 1 Liter</td></tr>
+            <tr><td>1 cm³</td><td>= 1'000 mm³ = 1 ml</td></tr>
+        </table>
+    </div>
+
+    <div class="tip">
+        <strong>Wichtige Verbindung:</strong> 1 dm³ = 1 Liter und 1 cm³ = 1 ml. Das wird oft an der Prüfung abgefragt!
+    </div>
+
+    <!-- Übungen Masseinheiten -->
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Masseinheiten</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 21: Wandle um.</div>
+            <div class="sub">a) 3.5 km = ___ m<br>b) 4'250 g = ___ kg<br>c) 2.5 h = ___ min<br>d) 3 m² = ___ cm²<br>e) 7 dm³ = ___ ml<br>f) 0.45 l = ___ cl<br>g) 85 mm = ___ cm<br>h) 2 t 350 kg = ___ kg</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> <strong>3'500 m</strong><br>
+                    <strong>b)</strong> <strong>4.25 kg</strong><br>
+                    <strong>c)</strong> <strong>150 min</strong><br>
+                    <strong>d)</strong> 3 × 10'000 = <strong>30'000 cm²</strong><br>
+                    <strong>e)</strong> 7 dm³ = 7 l = 7'000 ml = <strong>7'000 ml</strong><br>
+                    <strong>f)</strong> <strong>45 cl</strong><br>
+                    <strong>g)</strong> <strong>8.5 cm</strong><br>
+                    <strong>h)</strong> <strong>2'350 kg</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 22: Rechne mit Grössen.</div>
+            <div class="sub">a) 3 h 45 min + 2 h 30 min = ?<br>b) 5 kg − 750 g = ?<br>c) 2.5 m × 3 = ?<br>d) Ein Film dauert 1 h 52 min. Er startet um 20:15 Uhr. Wann endet er?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 5 h 75 min = <strong>6 h 15 min</strong><br>
+                    <strong>b)</strong> 5'000 g − 750 g = <strong>4'250 g = 4 kg 250 g</strong><br>
+                    <strong>c)</strong> <strong>7.5 m</strong> = 750 cm<br>
+                    <strong>d)</strong> 20:15 + 1:52 = 21:67 = <strong>22:07 Uhr</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 3.2 Proportionalität -->
+    <h3 id="proportionalitaet">3.2 Proportionalität</h3>
+
+    <div class="theory">
+        <h4>Direkte Proportionalität</h4>
+        <p>Wenn eine Grösse verdoppelt wird, verdoppelt sich auch die andere → <strong>je mehr, desto mehr</strong>.</p>
+        <div class="math-display">Wenn a → b, dann 2a → 2b, 3a → 3b usw.</div>
+    </div>
+
+    <div class="example">
+        3 Brote kosten 9 Fr. → Wie viel kosten 7 Brote?<br>
+        1 Brot = 9 ÷ 3 = 3 Fr. → 7 Brote = 7 × 3 = <strong>21 Fr.</strong><br><br>
+        <strong>Mit Wertetabelle:</strong>
+        <table>
+            <tr><th>Brote</th><td>1</td><td>2</td><td>3</td><td>5</td><td>7</td><td>10</td></tr>
+            <tr><th>Preis (Fr.)</th><td>3</td><td>6</td><td>9</td><td>15</td><td>21</td><td>30</td></tr>
+        </table>
+    </div>
+
+    <div class="theory">
+        <h4>Umgekehrte (indirekte) Proportionalität</h4>
+        <p>Wenn eine Grösse verdoppelt wird, halbiert sich die andere → <strong>je mehr, desto weniger</strong>.</p>
+    </div>
+
+    <div class="example">
+        4 Arbeiter brauchen 12 Tage. Wie lange brauchen 6 Arbeiter?<br>
+        Gesamtarbeit = 4 × 12 = 48 Arbeitstage<br>
+        6 Arbeiter: 48 ÷ 6 = <strong>8 Tage</strong>
+    </div>
+
+    <div class="theory">
+        <h4>Dreisatz-Methode</h4>
+        <ol>
+            <li><strong>Schritt 1:</strong> Gegebene Zuordnung aufschreiben</li>
+            <li><strong>Schritt 2:</strong> Auf die Einheit rechnen (÷)</li>
+            <li><strong>Schritt 3:</strong> Auf die gesuchte Menge rechnen (×)</li>
+        </ol>
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Proportionalität</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 23: Dreisatz.</div>
+            <div class="sub">a) 5 kg Äpfel kosten 12.50 Fr. Wie viel kosten 8 kg?<br>b) Für 200 km braucht ein Auto 16 Liter Benzin. Wie viel braucht es für 350 km?<br>c) Ein Rezept für 4 Personen braucht 300 g Mehl. Wie viel Mehl braucht man für 10 Personen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 1 kg = 12.50 ÷ 5 = 2.50 Fr. → 8 kg = 8 × 2.50 = <strong>20.00 Fr.</strong><br>
+                    <strong>b)</strong> 1 km = 16 ÷ 200 = 0.08 l → 350 km = 350 × 0.08 = <strong>28 Liter</strong><br>
+                    <strong>c)</strong> 1 Person = 300 ÷ 4 = 75 g → 10 Personen = 10 × 75 = <strong>750 g</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 24: Umgekehrte Proportionalität.</div>
+            <div class="sub">a) 3 Maler streichen einen Zaun in 8 Stunden. Wie lange brauchen 6 Maler?<br>b) Ein Vorrat reicht für 15 Personen 12 Tage. Wie lange reicht er für 20 Personen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> Gesamtarbeit = 3 × 8 = 24 Malerstunden → 6 Maler: 24 ÷ 6 = <strong>4 Stunden</strong><br>
+                    <strong>b)</strong> Gesamtvorrat = 15 × 12 = 180 Personentage → 20 Personen: 180 ÷ 20 = <strong>9 Tage</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 3.3 Anteile -->
+    <h3 id="anteile">3.3 Anteile und Prozente</h3>
+
+    <div class="theory">
+        <p><strong>Anteile bestimmen:</strong> Einen Anteil berechnet man, indem man das Ganze durch den Nenner teilt und mit dem Zähler multipliziert.</p>
+        <div class="math-display">
+            <span class="fraction"><span class="num">3</span><span class="den">5</span></span>
+            von 200 = 200 ÷ 5 × 3 = 40 × 3 = <strong>120</strong>
+        </div>
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Anteile</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 25: Berechne die Anteile.</div>
+            <div class="sub">a) 3/4 von 480<br>b) 2/5 von 75 Fr.<br>c) 5/8 von 2 km (Ergebnis in m)<br>d) In einer Klasse mit 24 Kindern sind 3/8 Mädchen. Wie viele Jungs sind es?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 480 ÷ 4 × 3 = <strong>360</strong><br>
+                    <strong>b)</strong> 75 ÷ 5 × 2 = <strong>30 Fr.</strong><br>
+                    <strong>c)</strong> 2'000 m ÷ 8 × 5 = <strong>1'250 m</strong><br>
+                    <strong>d)</strong> Mädchen: 24 ÷ 8 × 3 = 9 → Jungs: 24 − 9 = <strong>15</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 3.4 Kombinatorik -->
+    <h3 id="kombinatorik">3.4 Kombinatorik</h3>
+
+    <div class="theory">
+        <p>Bei der Kombinatorik geht es darum, <strong>alle Möglichkeiten</strong> systematisch zu zählen.</p>
+        <p><strong>Produktregel:</strong> Wenn du bei der 1. Entscheidung <em>m</em> Möglichkeiten und bei der 2. Entscheidung <em>n</em> Möglichkeiten hast, gibt es insgesamt <strong>m × n</strong> Kombinationen.</p>
+    </div>
+
+    <div class="example">
+        Du hast 3 T-Shirts und 4 Hosen. Wie viele verschiedene Outfits kannst du zusammenstellen?<br>
+        3 × 4 = <strong>12 verschiedene Outfits</strong>
+    </div>
+
+    <div class="tip">
+        Zeichne bei Kombinatorik-Aufgaben immer ein <strong>Baumdiagramm</strong> oder eine <strong>Tabelle</strong>! So vergisst du keine Möglichkeit.
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Kombinatorik</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 26: Wie viele verschiedene zweistellige Zahlen kannst du aus den Ziffern 1, 3, 5 bilden, wenn jede Ziffer nur einmal verwendet werden darf?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Möglichkeiten: 13, 15, 31, 35, 51, 53 = <strong>6 Zahlen</strong><br>
+                    Berechnung: 3 Möglichkeiten für die Zehnerstelle × 2 verbleibende für die Einerstelle = 3 × 2 = 6
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 27: In einer Eisdiele gibt es 5 Glace-Sorten. Du möchtest eine Kugel in einem Becher oder einer Waffel. Wie viele verschiedene Möglichkeiten gibt es?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    5 Sorten × 2 Behälter = <strong>10 Möglichkeiten</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 28: Auf wie viele verschiedene Arten können sich 4 Kinder (Anna, Ben, Cleo, David) in einer Reihe aufstellen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    4 × 3 × 2 × 1 = <strong>24 Möglichkeiten</strong><br>
+                    (4 für den 1. Platz, noch 3 für den 2. Platz, noch 2 für den 3. Platz, 1 für den letzten)
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- 3.5 Mittelwert & Diagramme -->
+    <h3 id="mittelwert">3.5 Mittelwert und Diagramme</h3>
+
+    <div class="theory">
+        <h4>Mittelwert (Durchschnitt)</h4>
+        <div class="formula">
+            <code>Mittelwert = Summe aller Werte ÷ Anzahl der Werte</code>
+        </div>
+    </div>
+
+    <div class="example">
+        Noten einer Schülerin: 5.5, 4.5, 6, 5, 4<br>
+        Mittelwert = (5.5 + 4.5 + 6 + 5 + 4) ÷ 5 = 25 ÷ 5 = <strong>5.0</strong>
+    </div>
+
+    <div class="theory">
+        <h4>Diagramme lesen</h4>
+        <p>An der ZAP1 musst du <strong>Liniendiagramme</strong> und andere Diagramme lesen und Informationen daraus entnehmen können. Achte immer auf:</p>
+        <ul>
+            <li>Achsenbeschriftungen und Einheiten</li>
+            <li>Massstab der Achsen</li>
+            <li>Titel des Diagramms</li>
+        </ul>
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Mittelwert</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 29: Berechne den Mittelwert.</div>
+            <div class="sub">a) Temperaturen einer Woche: 8°C, 12°C, 15°C, 11°C, 9°C, 14°C, 8°C<br>b) Ein Schüler möchte einen Notenschnitt von 5.0 erreichen. Er hat bisher die Noten 4.5, 5.5, 4.0 und 5.0. Welche Note braucht er in der 5. Prüfung?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> (8+12+15+11+9+14+8) ÷ 7 = 77 ÷ 7 = <strong>11°C</strong><br>
+                    <strong>b)</strong> Gesamtsumme für 5.0 Schnitt: 5 × 5.0 = 25.0 | Bisherige Summe: 4.5+5.5+4.0+5.0 = 19.0<br>
+                    Benötigte Note: 25.0 − 19.0 = <strong>6.0</strong>
+                </div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TEIL 4: TEXTAUFGABEN -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="textaufgaben">
+    <div class="section-header">
+        <span class="num">4</span>
+        <h2>Textaufgaben – Sachrechnen</h2>
+    </div>
+
+    <div class="theory">
+        <h4>Strategie für Textaufgaben (5 Schritte)</h4>
+        <ol>
+            <li><strong>Lesen:</strong> Text genau und mehrfach lesen</li>
+            <li><strong>Frage erkennen:</strong> Was wird gesucht?</li>
+            <li><strong>Informationen herausschreiben:</strong> Was ist gegeben?</li>
+            <li><strong>Rechnung aufstellen und lösen</strong></li>
+            <li><strong>Antwort schreiben</strong> mit Einheit und vollständigem Satz</li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        Bei Textaufgaben werden <strong>immer Antwortsätze</strong> erwartet! Schreibe nicht nur die Zahl hin, sondern formuliere die Antwort.
+    </div>
+
+    <div class="exercises">
+        <div class="ex-title">🏋️ Übungsaufgaben – Textaufgaben (gemischt)</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 30: Ein rechteckiger Garten ist 25 m lang und 18 m breit. Um den Garten wird ein Zaun gebaut. Ein Meter Zaun kostet 45 Fr.</div>
+            <div class="sub">a) Wie viele Meter Zaun werden benötigt?<br>b) Wie viel kostet der Zaun insgesamt?<br>c) Wie gross ist die Fläche des Gartens in m²?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> Umfang = 2 × (25 + 18) = 2 × 43 = <strong>86 m</strong><br>
+                    <strong>b)</strong> 86 × 45 = <strong>3'870 Fr.</strong><br>
+                    <strong>c)</strong> A = 25 × 18 = <strong>450 m²</strong><br>
+                    <em>Antwortsatz: Der Zaun ist 86 m lang und kostet 3'870 Franken. Der Garten hat eine Fläche von 450 m².</em>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 31: Eine Schulklasse macht einen Ausflug. Der Bus fährt um 8:15 Uhr los und kommt nach 2 h 35 min am Ziel an. Die Klasse hat 3.5 Stunden Zeit vor Ort. Die Rückfahrt dauert gleich lang.</div>
+            <div class="sub">a) Wann kommt der Bus am Ziel an?<br>b) Wann ist die Klasse zurück?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 8:15 + 2:35 = <strong>10:50 Uhr</strong><br>
+                    <strong>b)</strong> Aufenthalt: 10:50 + 3:30 = 14:20 Uhr → Rückfahrt: 14:20 + 2:35 = <strong>16:55 Uhr</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 32: Ein Aquarium ist 80 cm lang, 40 cm breit und 50 cm hoch.</div>
+            <div class="sub">a) Berechne das Volumen in cm³.<br>b) Wie viele Liter Wasser passen hinein?<br>c) Das Aquarium wird zu 3/4 gefüllt. Wie viele Liter sind drin?<br>d) Wie hoch steht das Wasser?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> V = 80 × 40 × 50 = <strong>160'000 cm³</strong><br>
+                    <strong>b)</strong> 160'000 cm³ = 160'000 ml = <strong>160 Liter</strong><br>
+                    <strong>c)</strong> 3/4 von 160 = <strong>120 Liter</strong><br>
+                    <strong>d)</strong> 3/4 der Höhe = 3/4 × 50 cm = <strong>37.5 cm</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 33: Anna spart jeden Monat 35 Fr. Sie hat bereits 180 Fr. gespart. Ein Velo kostet 495 Fr.</div>
+            <div class="sub">a) Wie viel fehlt ihr noch?<br>b) Wie viele Monate muss sie noch sparen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 495 − 180 = <strong>315 Fr.</strong><br>
+                    <strong>b)</strong> 315 ÷ 35 = <strong>9 Monate</strong><br>
+                    <em>Antwortsatz: Anna muss noch 9 Monate sparen, um die fehlenden 315 Franken zusammenzuhaben.</em>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 34: In einem Freibad kostet der Eintritt für Erwachsene 8 Fr. und für Kinder 5 Fr. Am Samstag kamen 120 Erwachsene und 85 Kinder.</div>
+            <div class="sub">a) Wie hoch sind die Gesamteinnahmen?<br>b) 3/5 der Kinder haben zusätzlich ein Glace für 3.50 Fr. gekauft. Wie viel Geld wurde für Glaces eingenommen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> Erwachsene: 120 × 8 = 960 Fr. | Kinder: 85 × 5 = 425 Fr.<br>
+                    Gesamt: 960 + 425 = <strong>1'385 Fr.</strong><br>
+                    <strong>b)</strong> 3/5 von 85 = 51 Kinder → 51 × 3.50 = <strong>178.50 Fr.</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe 35: Ein Schreiner baut Holzkisten. Jede Kiste ist ein Quader mit den Massen 60 cm × 40 cm × 30 cm. Er muss 12 Kisten in einen Lagerraum stellen, der 2.4 m lang, 1.2 m breit und 1.2 m hoch ist. Passen alle Kisten in den Raum? Begründe.</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    Lagerraum: 240 cm × 120 cm × 120 cm<br>
+                    Eine Möglichkeit: Kisten mit 60 cm Länge entlang der 240 cm → 4 Kisten pro Reihe<br>
+                    Breite 120 cm ÷ 40 cm = 3 Reihen nebeneinander<br>
+                    Erste Schicht: 4 × 3 = 12 Kisten (Höhe: 30 cm)<br>
+                    <strong>Ja, alle 12 Kisten passen!</strong> Sie bilden eine Schicht von 30 cm Höhe (es wäre sogar Platz für bis zu 4 Schichten = 48 Kisten).
+                </div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TEIL 5: PRÜFUNGSSIMULATION -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section" id="pruefungssimulation">
+    <div class="section-header">
+        <span class="num">🎯</span>
+        <h2>Mini-Probeprüfung (60 Minuten)</h2>
+    </div>
+
+    <div class="warning">
+        <strong>Prüfungsbedingungen:</strong> Nimm dir 60 Minuten Zeit. Kein Taschenrechner! Nur Geodreieck, Zirkel und Lineal. Schreib alle Rechnungswege auf.
+    </div>
+
+    <div class="exercises" style="border-color: var(--danger);">
+        <div class="ex-title" style="color: var(--danger);">📋 Probeprüfung – 10 Aufgaben</div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P1 (3 Punkte): Berechne. Zeige den Rechenweg.</div>
+            <div class="sub">a) 847 + 2'956 − 1'083<br>b) 36 × 25<br>c) 5'400 ÷ 45</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 847 + 2'956 = 3'803 → 3'803 − 1'083 = <strong>2'720</strong><br>
+                    <strong>b)</strong> 36 × 25 = 36 × 100 ÷ 4 = 3'600 ÷ 4 = <strong>900</strong><br>
+                    <strong>c)</strong> 5'400 ÷ 45 = 5'400 ÷ 9 ÷ 5 = 600 ÷ 5 = <strong>120</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P2 (3 Punkte): Brüche</div>
+            <div class="sub">a) 5/6 − 1/4 = ?<br>b) Schreibe 7/8 als Dezimalzahl.<br>c) Ordne der Grösse nach: 2/3, 5/8, 3/4</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 10/12 − 3/12 = <strong>7/12</strong><br>
+                    <strong>b)</strong> 7/8 = 875/1000 = <strong>0.875</strong><br>
+                    <strong>c)</strong> Auf Nenner 24: 16/24, 15/24, 18/24 → <strong>5/8 &lt; 2/3 &lt; 3/4</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P3 (2 Punkte): Dezimalrechnen</div>
+            <div class="sub">a) 12.75 + 3.8 − 0.125<br>b) 6.4 × 7</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 12.75 + 3.8 = 16.55 → 16.55 − 0.125 = <strong>16.425</strong><br>
+                    <strong>b)</strong> 6.4 × 7 = <strong>44.8</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P4 (3 Punkte): Masseinheiten. Wandle um.</div>
+            <div class="sub">a) 3.2 km = ___ m<br>b) 4500 ml = ___ l<br>c) 2 m² 35 dm² = ___ dm²<br>d) 3 h 20 min = ___ min<br>e) 2.5 dm³ = ___ cm³<br>f) 0.75 t = ___ kg</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 3'200 m &nbsp;<strong>b)</strong> 4.5 l &nbsp;<strong>c)</strong> 235 dm² &nbsp;<strong>d)</strong> 200 min &nbsp;<strong>e)</strong> 2'500 cm³ &nbsp;<strong>f)</strong> 750 kg
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P5 (2 Punkte): Finde die fehlende Zahl.</div>
+            <div class="sub">a) ☐ × 8 − 15 = 57<br>b) 840 ÷ ☐ = 35</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> ☐ × 8 = 72 → ☐ = <strong>9</strong><br>
+                    <strong>b)</strong> ☐ = 840 ÷ 35 = <strong>24</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P6 (3 Punkte): Geometrie – Fläche und Umfang. Ein zusammengesetztes Grundstück besteht aus einem Rechteck (20 m × 15 m) und einem angrenzenden Quadrat (Seitenlänge 15 m).</div>
+            <div class="sub">a) Zeichne eine Skizze.<br>b) Berechne die Gesamtfläche.<br>c) Berechne den Umfang der Gesamtfigur.</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>b)</strong> Rechteck: 20 × 15 = 300 m² | Quadrat: 15 × 15 = 225 m² → Total: <strong>525 m²</strong><br>
+                    <strong>c)</strong> Das Quadrat grenzt mit einer 15-m-Seite an das Rechteck. Umfang = 20 + 15 + 20 + 15 + 15 + 15 − 2 × 15 (innere Kante wird nicht gezählt). Oder zähle die Aussenkanten: 20 + 15 + 5 + 15 + 15 + 20 = <strong>90 m</strong><br>
+                    <small>(Die genaue Form hängt davon ab, wie die Figuren aneinander liegen. Wenn das Quadrat bündig an der 15-m-Seite liegt: Oben: 20+15=35, rechts: 15, unten: 15, links-unten: 15, links-hoch: 15-15=... → Am besten genau skizzieren!)</small>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P7 (3 Punkte): Volumen und Hohlmasse. Ein Schwimmbecken hat die Masse 25 m × 12.5 m × 2 m.</div>
+            <div class="sub">a) Berechne das Volumen in m³.<br>b) Wie viele Liter Wasser fasst das Becken?<br>c) Das Becken wird pro Stunde 50'000 Liter gefüllt. Wie lange dauert es, das Becken zu füllen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> V = 25 × 12.5 × 2 = <strong>625 m³</strong><br>
+                    <strong>b)</strong> 1 m³ = 1'000 l → 625 × 1'000 = <strong>625'000 Liter</strong><br>
+                    <strong>c)</strong> 625'000 ÷ 50'000 = <strong>12.5 Stunden = 12 h 30 min</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P8 (3 Punkte): Proportionalität. In einer Bäckerei werden Brötchen gebacken. Für 60 Brötchen braucht man 3.6 kg Mehl und 1.5 Liter Milch.</div>
+            <div class="sub">a) Wie viel Mehl braucht man für 100 Brötchen?<br>b) Wie viel Milch braucht man für 40 Brötchen?<br>c) Die Bäckerei hat noch 12 kg Mehl. Wie viele Brötchen kann sie maximal backen?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 1 Brötchen = 3.6 ÷ 60 = 0.06 kg → 100 × 0.06 = <strong>6 kg</strong><br>
+                    <strong>b)</strong> 1 Brötchen = 1.5 ÷ 60 = 0.025 l → 40 × 0.025 = <strong>1 l</strong><br>
+                    <strong>c)</strong> 12 ÷ 0.06 = <strong>200 Brötchen</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P9 (2 Punkte): Kombinatorik. Für ein Menü kann man wählen aus: 3 Vorspeisen, 4 Hauptgerichten und 2 Desserts.</div>
+            <div class="sub">a) Wie viele verschiedene Menüs gibt es, wenn man je eines wählt?<br>b) Wie viele Menüs gibt es ohne Vorspeise (nur Hauptgericht + Dessert)?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 3 × 4 × 2 = <strong>24 Menüs</strong><br>
+                    <strong>b)</strong> 4 × 2 = <strong>8 Menüs</strong>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise">
+            <div class="q">Aufgabe P10 (4 Punkte): Textaufgabe. Familie Meier plant eine Wanderung. Sie starten um 9:30 Uhr. Sie wandern 3 Stunden bis zum Bergsee (Mittagspause 45 Minuten). Dann wandern sie noch 1 h 50 min zum Gipfel. Dort bleiben sie 30 Minuten. Der Abstieg dauert 2/3 der gesamten Aufstiegszeit.</div>
+            <div class="sub">a) Wie lange dauert der gesamte Aufstieg (ohne Pausen)?<br>b) Wann kommen sie auf dem Gipfel an?<br>c) Wie lange dauert der Abstieg?<br>d) Wann sind sie zurück am Startort?</div>
+            <details>
+                <summary>📖 Lösung anzeigen</summary>
+                <div class="solution">
+                    <strong>a)</strong> 3 h + 1 h 50 min = <strong>4 h 50 min</strong><br>
+                    <strong>b)</strong> 9:30 + 3:00 = 12:30 (Bergsee) + 0:45 (Pause) = 13:15 + 1:50 = <strong>15:05 Uhr</strong><br>
+                    <strong>c)</strong> 4 h 50 min = 290 min → 2/3 × 290 = 193.33 min ≈ <strong>3 h 13 min</strong> (≈ 193 min)<br>
+                    <strong>d)</strong> 15:05 + 0:30 (Gipfelpause) = 15:35 + 3:13 = <strong>18:48 Uhr</strong> (ca. 18:49 Uhr)
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="tip" style="margin-top: 1rem;">
+        <strong>Bewertung der Probeprüfung:</strong><br>
+        28 Punkte total. Ab ca. <strong>18 Punkten ≈ Note 4.5</strong> | Ab ca. <strong>20 Punkten ≈ Note 4.75</strong> | Ab ca. <strong>22 Punkten ≈ Note 5.0</strong><br>
+        <small>(Ungefähre Richtwerte – die echte Bewertung kann abweichen.)</small>
+    </div>
+</div>
+
+<!-- ZUSAMMENFASSUNG & TIPPS -->
+<div class="section">
+    <div class="section-header">
+        <span class="num">📌</span>
+        <h2>Prüfungstipps & Zusammenfassung</h2>
+    </div>
+
+    <div class="tip">
+        <h4>🔑 Die wichtigsten Tipps für die ZAP1 Mathematik:</h4>
+        <ol style="margin-top:0.5rem;">
+            <li><strong>Lies jede Aufgabe zweimal</strong> – viele Fehler entstehen durch übereiltes Lesen.</li>
+            <li><strong>Schreibe IMMER den Rechenweg auf</strong> – auch wenn du die Antwort im Kopf hast.</li>
+            <li><strong>Kontrolliere dein Ergebnis:</strong> Ist die Antwort realistisch? Stimmt die Einheit?</li>
+            <li><strong>Kein Taschenrechner</strong> – übe das Kopfrechnen und schriftliche Rechnen!</li>
+            <li><strong>Zeitmanagement:</strong> 60 Minuten für die ganze Prüfung. Bleib nicht zu lang bei einer Aufgabe hängen.</li>
+            <li><strong>Geometrie-Aufgaben:</strong> Zeichne sauber mit Lineal/Geodreieck. Bleistift nur wo erlaubt!</li>
+            <li><strong>Brüche & Dezimalzahlen:</strong> Lerne die wichtigsten Umrechnungen auswendig.</li>
+            <li><strong>Masseinheiten:</strong> Übe das Umwandeln – besonders Flächenmasse (×100) und Raummasse (×1'000).</li>
+            <li><strong>Textaufgaben:</strong> Schreibe Antwortsätze mit korrekter Einheit.</li>
+            <li><strong>Alte Prüfungen lösen:</strong> Das beste Training! Prüfungsarchiv auf <a href="https://www.zh.ch" target="_blank">zh.ch</a>.</li>
+        </ol>
+    </div>
+
+    <div class="info-box" style="border-left-color: var(--success);">
+        <h2 style="color: var(--success);">✅ Checkliste – Bin ich bereit für die Prüfung?</h2>
+        <table>
+            <tr><th>Thema</th><th>Kann ich ✅</th></tr>
+            <tr><td>Grundoperationen bis 1 Million (ohne Taschenrechner)</td><td>☐</td></tr>
+            <tr><td>Rechengesetze anwenden (Kommutativ, Assoziativ, Distributiv)</td><td>☐</td></tr>
+            <tr><td>Punkt vor Strich, Klammern zuerst</td><td>☐</td></tr>
+            <tr><td>Teilbarkeitsregeln (3, 4, 6, 8, 9, 25, 50)</td><td>☐</td></tr>
+            <tr><td>Teiler und Vielfache finden</td><td>☐</td></tr>
+            <tr><td>Brüche kürzen, erweitern, addieren, subtrahieren</td><td>☐</td></tr>
+            <tr><td>Brüche × natürliche Zahl</td><td>☐</td></tr>
+            <tr><td>Bruch ↔ Dezimalzahl umwandeln</td><td>☐</td></tr>
+            <tr><td>Dezimalzahlen +, −, ×, ÷</td><td>☐</td></tr>
+            <tr><td>Zahlen und Brüche der Grösse nach ordnen</td><td>☐</td></tr>
+            <tr><td>Runden (natürliche Zahlen und Dezimalzahlen)</td><td>☐</td></tr>
+            <tr><td>Geometrische Grundbegriffe und Symbole</td><td>☐</td></tr>
+            <tr><td>Dreiecke und Vierecke: Eigenschaften kennen</td><td>☐</td></tr>
+            <tr><td>Umfang und Fläche von Rechtecken berechnen</td><td>☐</td></tr>
+            <tr><td>Volumen von Quadern und Würfeln berechnen</td><td>☐</td></tr>
+            <tr><td>Körper benennen (Ecken, Kanten, Flächen)</td><td>☐</td></tr>
+            <tr><td>Symmetrie: Achsen- und Drehsymmetrie</td><td>☐</td></tr>
+            <tr><td>Figuren verschieben, spiegeln, drehen, verkleinern/vergrössern</td><td>☐</td></tr>
+            <tr><td>Netze von Würfeln und Quadern erkennen</td><td>☐</td></tr>
+            <tr><td>Ansichten (Aufsicht, Vorder-, Seitenansicht, Schrägbild)</td><td>☐</td></tr>
+            <tr><td>Koordinatensystem: Punkte ablesen und einzeichnen</td><td>☐</td></tr>
+            <tr><td>Konstruktionen mit Zirkel und Geodreieck</td><td>☐</td></tr>
+            <tr><td>Alle Masseinheiten umwandeln (Länge, Fläche, Volumen, Gewicht, Zeit, Hohlmasse)</td><td>☐</td></tr>
+            <tr><td>Dreisatz (direkte und umgekehrte Proportionalität)</td><td>☐</td></tr>
+            <tr><td>Anteile berechnen</td><td>☐</td></tr>
+            <tr><td>Mittelwert berechnen</td><td>☐</td></tr>
+            <tr><td>Kombinatorik (Möglichkeiten zählen)</td><td>☐</td></tr>
+            <tr><td>Textaufgaben mit Antwortsatz lösen</td><td>☐</td></tr>
+        </table>
+    </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+    <p><strong>📚 Gymiprüfung ZAP1 Mathematik – Lernseite</strong></p>
+    <p>Basierend auf den <a href="https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html" target="_blank">offiziellen Prüfungsanforderungen</a> der Bildungsdirektion des Kantons Zürich (gültig ab 1. August 2019)</p>
+    <p style="margin-top:0.5rem;"><small>Orientiert am Lehrplan 21, Zyklus 2 – Stoff bis Ende 1. Semester 6. Primarklasse</small></p>
+    <p style="margin-top:1rem;"><a href="https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html" target="_blank">🔗 Alte Prüfungen herunterladen (Kanton Zürich)</a></p>
+</footer>
+
+</body>
+</html>
